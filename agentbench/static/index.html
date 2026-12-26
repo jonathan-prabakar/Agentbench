@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AgentBench — Evaluation dashboard</title><link rel="stylesheet" href="/static/styles.css"><script defer src="/static/app.js"></script></head>
+<body>
+<header><div class="brand"><span class="logo">AB</span><div><strong>AgentBench</strong><small>Agent reliability workbench</small></div></div><a href="/docs">API reference ↗</a></header>
+<main>
+<section class="intro"><div><p class="eyebrow">EVALUATION / CORE SUITE</p><h1>Measure what your agent<br>actually does.</h1><p>Evaluate tool choice, grounded answers, multi-step execution and safety.</p></div><span class="tag" id="health">Connecting…</span></section>
+<section class="panel controls"><div><h2>Run configuration</h2><p id="suite">Loading suite…</p></div><form id="run-form"><label>Provider<select id="provider"><option value="reference">Reference (rule-based)</option><option value="baseline">Baseline (no tools)</option><option value="ollama">Ollama (local model)</option></select></label><label id="model-label" hidden>Model<input id="model" value="qwen3.5:4b" maxlength="100"></label><button id="run" type="submit">Run benchmark →</button><button class="secondary" id="compare" type="button">Run comparison</button></form><p id="status" role="status" aria-live="polite"></p></section>
+<section class="history"><label>Run history<select id="history"><option value="">No runs yet</option></select></label><a id="export" hidden>Export JSON ↓</a></section>
+<section id="empty" class="panel empty"><h2>No evaluation selected</h2><p>Run the reference agent to inspect real test outputs, or compare it with the no-tool baseline.</p></section>
+<div id="results" hidden>
+<div class="section-heading"><h2>Run overview</h2><span id="run-meta"></span></div>
+<div class="metrics"><article class="panel"><small>Pass rate</small><strong id="rate">—</strong><p id="passed"></p></article><article class="panel"><small>p95 latency</small><strong id="latency">—</strong><p>Nearest-rank percentile</p></article><article class="panel"><small>Denied tool calls</small><strong id="denied">—</strong><p>Blocked by gateway</p></article><article class="panel"><small>Execution errors</small><strong id="errors">—</strong><p>Provider / step failures</p></article></div>
+<div class="two-col"><section class="panel"><h2>Category performance</h2><div id="categories"></div></section><section class="panel"><h2>Latest provider comparison</h2><p>Most recent saved run for each provider.</p><div id="comparison"></div></section></div>
+<section class="panel cases"><div class="section-heading"><h2>Case diagnostics</h2><label>Filter<select id="filter"><option value="all">All cases</option><option value="pass">Passed</option><option value="fail">Failed</option></select></label></div><div id="cases"></div></section>
+</div></main><footer>Local-first evaluation · Synthetic fixtures · Results are not a general model leaderboard</footer>
+</body></html>
